@@ -70,6 +70,32 @@ export default function CodeSection() {
         sub="Полный скетч для Arduino IDE 2.x · ESP32 Core 3.x. Один файл — вся система: валидация, лазер, веб-панель, ESP-NOW, Telegram, e-mail, Ethernet W5500." />
 
       <Reveal>
+        <div className="panel p-5 mb-4 border border-[#8a6428] bg-[linear-gradient(120deg,rgba(255,180,84,0.10),rgba(255,180,84,0.02)_55%)] relative overflow-hidden">
+          <div className="absolute -right-6 -top-10 w-40 h-40 rounded-full border-[10px] border-[rgba(255,180,84,0.08)]" aria-hidden />
+          <div className="flex items-center gap-4 flex-wrap">
+            <a href="T32_v174.ino" download="T32_v174.ino"
+              className="btn btn-amber !px-6 !py-3 !text-[14px] inline-flex items-center gap-2.5 shadow-[0_0_30px_-8px_rgba(255,180,84,0.8)] hover:shadow-[0_0_40px_-6px_rgba(255,180,84,1)] transition-shadow">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" /></svg>
+              СКАЧАТЬ ЧИСТЫЙ T32_v174.ino
+            </a>
+            <div className="min-w-[260px] flex-1">
+              <div className="font-disp text-[14px]">Прямая ссылка на файл прошивки</div>
+              <div className="text-[12px] text-mut mt-0.5 leading-relaxed">
+                Файл лежит в корне сайта и отдаётся как есть — ссылка{" "}
+                <span className="font-code text-amber select-all">…/T32_v174.ino</span> сработает,{" "}
+                <b className="text-ink">даже если сама панель не прогрузилась</b>. В нём только C++-код,
+                без каких-либо обёрток.
+              </div>
+            </div>
+            <div className="flex flex-col gap-1 font-code text-[11px] text-dim">
+              <span>1719 строк · Core 3.x</span>
+              <span className="text-sig">✓ sendMail() · ✓ c-&gt;name · ✓ hd44780</span>
+            </div>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal>
         <div className="panel p-4 mb-4 border-l-2 !border-l-alarm">
           <div className="flex gap-3">
             <svg className="flex-none mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff5d5d" strokeWidth="2.2">
