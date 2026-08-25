@@ -149,7 +149,7 @@ export const GUIDE: { title: string; text: string; code?: string }[] = [
   },
   {
     title: "Библиотеки (Менеджер библиотек, точные версии)",
-    text: "MFRC522 — строго 1.4.12 (автор miguelbalboa). Если ранее ставили «MFRC522v2» — удалите её: там переименован API, именно она даёт ошибку 'no member named PICC_IsNewCardPresent'. Также: hd44780, RTClib, ArduinoJson 7.x, ESP Mail Client. Ethernet уже встроена в IDE.",
+    text: "MFRC522 — строго 1.4.12 (автор miguelbalboa). Если ранее ставили «MFRC522v2» — удалите её: там переименован API, именно она даёт ошибку 'no member named PICC_IsNewCardPresent'. Также: hd44780, RTClib, ArduinoJson 7.x, ESP Mail Client 4.x (SMTPSession::sendMail(); если стоит старая v3.x — замените sendMail() на send()). Ethernet уже встроена в IDE.",
   },
   {
     title: "Настройки платы",

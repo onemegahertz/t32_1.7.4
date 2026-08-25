@@ -32,6 +32,7 @@ const CHECKS = [
   ["hd44780 без lcd.init() — FIX 06", "только begin(16,2) + backlight(), автоопределение адреса"],
   ["MFRC522 строго 1.4.12", "API: PICC_IsNewCardPresent / PICC_ReadCardSerial / MIFARE_Write"],
   ["ESP-NOW: сигнатура Core 3.x", "esp_now_recv_info_t в колбэке приёма"],
+  ["ESP Mail Client 4.x: sendMail()", "проверено реальной компиляцией на Core 3.3.5 (в v3.x — send())"],
   ["Зелёный вердикт в единственной точке — FIX 07", "после базы, блок-листа, расписания и «уже посещал»"],
   ["Точка доступа только WPA2 — FIX 11", "пароль мин. 8, показывается на LCD"],
   ["Ethernet W5500 с авто-фолбэком — FIX 09", "DHCP/статика, 20 с без линка → Wi-Fi"],

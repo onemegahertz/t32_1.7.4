@@ -9,7 +9,7 @@ export const SKETCH_LIBS = [
   { name: "RTClib", ver: "2.1.x", author: "Adafruit", note: "часы реального времени DS3231" },
   { name: "ArduinoJson", ver: "7.x", author: "Benoit Blanchon", note: "настройки, отчёты, ESP-NOW, Telegram" },
   { name: "Ethernet", ver: "2.0.x", author: "Arduino", note: "встроена в IDE — модуль W5500 (SPI)" },
-  { name: "ESP Mail Client", ver: "3.4.x+", author: "Mobizt", note: "отправка e-mail через smtp.yandex.ru / smtp.mail.ru (порт 465, SSL)" },
+  { name: "ESP Mail Client", ver: "4.x", author: "Mobizt", note: "e-mail через smtp.yandex.ru / smtp.mail.ru (порт 465, SSL). API v4.x: sendMail(); если у вас v3.x — замените sendMail() на send()" },
 ];
 
 export const SKETCH = String.raw`/*
@@ -41,7 +41,7 @@ export const SKETCH = String.raw`/*
  *    RTClib           — DS3231
  *    ArduinoJson 7.x
  *    Ethernet 2.0.x   — W5500 (встроена в IDE)
- *    ESP Mail Client  — e-mail (Yandex/Mail.ru, SSL 465)
+ *    ESP Mail Client 4.x — e-mail: SMTPSession::sendMail() (Yandex/Mail.ru, SSL 465)
  *  Встроенные: WiFi, WebServer, ESPmDNS, LittleFS, SPI, Wire, esp_now.
  *
  *  ПИНЫ ESP32 DevKit V1:
@@ -767,7 +767,7 @@ static bool sendMail(const String& subj, const String& body) {
   msg.text.content = body.c_str();
   msg.text.charSet = "utf-8";
   bool ok = g_smtp.connect(&scfg);
-  if (ok) ok = g_smtp.send(&msg);
+  if (ok) ok = g_smtp.sendMail(&msg);   // ESP_Mail_Client v4.x (для старой v3.x: send())
   g_smtp.closeSession();
   return ok;
 }
@@ -905,7 +905,7 @@ static void verifyFlow(const String& uid) {
   Visit v; v.ts = t.unixtime(); v.date = dateStr(t); v.tm = timeStr(t);
   v.place = placeIdx; v.per = p; v.kind = 0; v.gid = c->id; v.uid = uid; v.name = c->name;
   addVisit(v);
-  evLog("ВХОД: #" + String(c->id) + " " + c.name + " -> " + String(PLACE_NAMES[placeIdx]) +
+  evLog("ВХОД: #" + String(c->id) + " " + c->name + " -> " + String(PLACE_NAMES[placeIdx]) +
         " (" + String(PER_NAMES[p]) + ")");
 }
 static bool writeCardId(const String& uid, long id) {
