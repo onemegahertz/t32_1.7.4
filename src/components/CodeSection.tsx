@@ -70,6 +70,28 @@ export default function CodeSection() {
         sub="Полный скетч для Arduino IDE 2.x · ESP32 Core 3.x. Один файл — вся система: валидация, лазер, веб-панель, ESP-NOW, Telegram, e-mail, Ethernet W5500." />
 
       <Reveal>
+        <div className="panel p-4 mb-4 border-l-2 !border-l-alarm">
+          <div className="flex gap-3">
+            <svg className="flex-none mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff5d5d" strokeWidth="2.2">
+              <path d="M12 3 2.5 20h19L12 3z" /><path d="M12 10v4.5" /><circle cx="12" cy="17.3" r="0.6" fill="#ff5d5d" />
+            </svg>
+            <div className="text-[13px] leading-relaxed">
+              <span className="text-alarm font-bold">В .ino должен попасть ТОЛЬКО C++-код прошивки.</span>{" "}
+              Если в Arduino IDE сыплются <span className="font-code text-[12px] text-mut">'SKETCH_LIBS' does not name a type</span>,{" "}
+              <span className="font-code text-[12px] text-mut">expected unqualified-id before '++'</span> или{" "}
+              <span className="font-code text-[12px] text-mut">redefinition of 'lcd' / 'struct Cfg'</span> — значит в файл случайно
+              вставлен служебный TS-обёрточный код сайта или прошивка задвоена. Лечение: откройте файл в IDE, нажмите{" "}
+              <b className="text-ink">Ctrl+A → Delete</b>, затем скачайте чистый файл кнопкой ниже и откройте его (File → Open).
+              Проверка: файл начинается с комментария <span className="font-code text-[12px] text-amber">/* … T-32 v1.7.4 …</span> и
+              не содержит слов <span className="font-code text-[12px] text-mut">export</span>,{" "}
+              <span className="font-code text-[12px] text-mut">String.raw</span>,{" "}
+              <span className="font-code text-[12px] text-mut">SKETCH_LIBS</span>.
+            </div>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal>
         <div className="grid lg:grid-cols-[1fr_330px] gap-4 items-start">
           <div className="panel overflow-hidden">
             <div className="flex items-center gap-3 px-4 py-2.5 border-b border-line bg-panel2 flex-wrap">
