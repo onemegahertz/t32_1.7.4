@@ -9,7 +9,7 @@ export const SKETCH_LIBS = [
   { name: "RTClib", ver: "2.1.x", author: "Adafruit", note: "часы реального времени DS3231" },
   { name: "ArduinoJson", ver: "7.x", author: "Benoit Blanchon", note: "настройки, отчёты, ESP-NOW, Telegram" },
   { name: "Ethernet", ver: "2.0.x", author: "Arduino", note: "встроена в IDE — модуль W5500 (SPI)" },
-  { name: "ESP Mail Client", ver: "4.x", author: "Mobizt", note: "e-mail через smtp.yandex.ru / smtp.mail.ru (порт 465, SSL). API v4.x: sendMail(); если у вас v3.x — замените sendMail() на send()" },
+  { name: "ESP Mail Client", ver: "любая", author: "Mobizt", note: "e-mail через smtp.yandex.ru / smtp.mail.ru (порт 465, SSL). Отправка универсальная: переключатель T32_MAIL_API в начале скетча (0=старая MailClient.sendMail, 1=v3 send, 2=v4 sendMail)" },
 ];
 
 export const SKETCH = String.raw`/*
@@ -41,7 +41,8 @@ export const SKETCH = String.raw`/*
  *    RTClib           — DS3231
  *    ArduinoJson 7.x
  *    Ethernet 2.0.x   — W5500 (встроена в IDE)
- *    ESP Mail Client 4.x — e-mail: SMTPSession::sendMail() (Yandex/Mail.ru, SSL 465)
+ *    ESP Mail Client    — e-mail (Yandex/Mail.ru, SSL 465); версия любая:
+ *                         отправка через макрос T32_MAIL_SEND (см. T32_MAIL_API)
  *  Встроенные: WiFi, WebServer, ESPmDNS, LittleFS, SPI, Wire, esp_now.
  *
  *  ПИНЫ ESP32 DevKit V1:
@@ -65,6 +66,23 @@ export const SKETCH = String.raw`/*
                            //     при его отсутствии произойдёт авто-переход на Wi-Fi)
 #define T32_MAIL  1        // 1 = e-mail (нужна библиотека "ESP Mail Client").
                            //     Если библиотека не ставится — соберите с 0.
+// --- СОВМЕСТИМОСТЬ с разными версиями ESP_Mail_Client (НЕ ТРОГАТЬ без нужды) ---
+// Отправка письма в разных версиях библиотеки вызывается по-разному:
+//   0 (старая, <=2.x) : MailClient.sendMail(smtp, msg)   <- глобальный объект
+//   1 (средняя, 3.x)  : smtp.send(&msg)
+//   2 (новая,   4.x)  : smtp.sendMail(&msg)
+// По умолчанию 0 — именно в вашей версии у SMTPSession нет методов send/sendMail.
+// Если после обновления библиотеки сборка сломается — поменяйте цифру на 1 или 2.
+#define T32_MAIL_API 0
+#if T32_MAIL
+#if T32_MAIL_API == 1
+  #define T32_MAIL_SEND() g_smtp.send(&msg)
+#elif T32_MAIL_API == 2
+  #define T32_MAIL_SEND() g_smtp.sendMail(&msg)
+#else
+  #define T32_MAIL_SEND() MailClient.sendMail(g_smtp, msg)
+#endif
+#endif
 #define T32_TZ    "MSK-3"  // часовой пояс NTP (исправьте на свой, напр. "EET-2")
 
 #define WINDOW_MS 20000UL  // окно прохода после валидации: лазер выключен, 20 сек
@@ -767,7 +785,7 @@ static bool sendMail(const String& subj, const String& body) {
   msg.text.content = body.c_str();
   msg.text.charSet = "utf-8";
   bool ok = g_smtp.connect(&scfg);
-  if (ok) ok = g_smtp.sendMail(&msg);   // ESP_Mail_Client v4.x (для старой v3.x: send())
+  if (ok) ok = T32_MAIL_SEND();         // версия библиотеки: см. T32_MAIL_API в начале файла
   g_smtp.closeSession();
   return ok;
 }
